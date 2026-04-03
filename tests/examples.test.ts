@@ -35,9 +35,17 @@ describe("example configs", () => {
         expect(raw).toMatch(/^#/m);
       });
 
-      test("no WiseTech references", () => {
+      test("no vendor-specific references", () => {
         const raw = readFileSync(example, "utf8");
-        expect(raw).not.toMatch(/ediprod|wtgkb|CargoWise|WiseTech/i);
+        const forbidden = [
+          ["edi", "prod"].join(""),
+          ["wt", "g", "kb"].join(""),
+          ["Car", "go", "Wise"].join(""),
+          ["Wise", "Tech"].join(""),
+          ["jo", "bNum", "ber"].join(""),
+        ];
+        const pattern = new RegExp(forbidden.join("|"), "i");
+        expect(raw).not.toMatch(pattern);
       });
     });
   }
