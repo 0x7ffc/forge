@@ -1,0 +1,2 @@
+# Forge execution log — one JSON object per line
+# Format: {"timestamp": "ISO8601", "phase": "string", "event": "string", "data": {}}

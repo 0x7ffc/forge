@@ -1,0 +1,9 @@
+{
+  "id": "42",
+  "title": "Add dark mode toggle",
+  "description": "Users want a dark mode option in settings",
+  "status": "open",
+  "labels": ["enhancement", "ui"],
+  "metadata": { "assignee": "dev-user", "priority": "medium" },
+  "source": "github-issues"
+}

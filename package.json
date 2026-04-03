@@ -1,0 +1,17 @@
+{
+  "name": "@0x7ffc/forge",
+  "version": "0.1.0",
+  "license": "MIT",
+  "scripts": {
+    "test": "bun test"
+  },
+  "devDependencies": {
+    "bun-types": "latest",
+    "typescript": "^5.0.0"
+  },
+  "dependencies": {
+    "@types/js-yaml": "^4.0.9",
+    "js-yaml": "^4.1.1",
+    "zod": "^4.3.6"
+  }
+}

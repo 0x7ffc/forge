@@ -1,0 +1,48 @@
+version: "1.0"
+workflow:
+  name: "forge-default"
+  phases:
+    - id: init
+      skill: forge-init
+      gates:
+        entry: []
+        exit: [workitem-loaded, codebase-mapped, readiness-assessed]
+    - id: validate
+      skill: forge-validate
+      gates:
+        entry: [init.complete]
+        exit: [requirements-clear, scope-bounded]
+    - id: propose
+      skill: forge-propose
+      gates:
+        entry: [validate.complete]
+        exit: [approach-decided, risks-identified]
+    - id: design
+      skill: forge-design
+      gates:
+        entry: [propose.complete]
+        exit: [design-documented, tests-specified]
+    - id: code
+      skill: forge-code
+      gates:
+        entry: [design.complete]
+        exit: [tests-pass, lint-clean, code-matches-design]
+    - id: verify
+      skill: forge-verify
+      gates:
+        entry: [code.complete]
+        exit: [all-tests-pass, no-regressions, acceptance-met]
+    - id: submit
+      skill: forge-submit
+      gates:
+        entry: [verify.complete]
+        exit: [changes-committed, pr-created, workitem-updated]
+integrations:
+  workitem:
+    provider: github-issues
+  code:
+    provider: git
+settings:
+  resumeOnFailure: true
+  maxPhaseRetries: 3
+  evidenceDir: ".forge/artifacts"

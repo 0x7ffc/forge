@@ -1,0 +1,39 @@
+version: "1.0"
+workitem:
+  source: github-issues
+  ref: "owner/repo#42"
+currentPhase: code
+phases:
+  init:
+    status: completed
+    startedAt: "2026-01-01T00:00:00Z"
+    completedAt: "2026-01-01T00:05:00Z"
+    artifacts: [context-map, readiness-assessment]
+  validate:
+    status: completed
+    startedAt: "2026-01-01T00:05:00Z"
+    completedAt: "2026-01-01T00:10:00Z"
+    artifacts: [requirements-clear, scope-bounded]
+  propose:
+    status: completed
+    startedAt: "2026-01-01T00:10:00Z"
+    completedAt: "2026-01-01T00:15:00Z"
+    artifacts: [approach-decided, risks-identified]
+  design:
+    status: completed
+    startedAt: "2026-01-01T00:15:00Z"
+    completedAt: "2026-01-01T00:25:00Z"
+    artifacts: [design-documented, tests-specified]
+  code:
+    status: active
+    startedAt: "2026-01-01T00:25:00Z"
+    completedAt: null
+    artifacts: []
+decisions:
+  - phase: propose
+    decision: "Use CSS custom properties for dark mode"
+    rationale: "Better browser support, simpler implementation"
+    timestamp: "2026-01-01T00:12:00Z"
+blockedOn: null
+startedAt: "2026-01-01T00:00:00Z"
+updatedAt: "2026-01-01T00:25:00Z"

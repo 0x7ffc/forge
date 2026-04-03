@@ -1,0 +1,16 @@
+{
+  "name": "forge-marketplace",
+  "description": "Forge harness-engineered workitem delivery",
+  "version": "0.1.0",
+  "owner": { "name": "0x7ffc" },
+  "plugins": [
+    {
+      "name": "forge",
+      "description": "Harness-engineered workitem delivery plugin",
+      "source": "./plugins/forge",
+      "version": "0.1.0",
+      "author": { "name": "0x7ffc" },
+      "tags": ["workflow", "harness", "delivery"]
+    }
+  ]
+}
