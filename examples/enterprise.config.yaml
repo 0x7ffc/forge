@@ -1,0 +1,71 @@
+# Enterprise workflow with stricter controls and compliance evidence.
+version: "1.0"
+
+workflow:
+  # Standard full lifecycle tuned for governed delivery.
+  name: "forge-enterprise"
+  phases:
+    # Initialize with stronger readiness checks.
+    - id: init
+      skill: forge-init
+      gates:
+        entry: []
+        exit: [workitem-loaded, codebase-mapped, readiness-assessed, dependencies-identified]
+
+    # Validate scope, requirements, and approval readiness.
+    - id: validate
+      skill: forge-validate
+      gates:
+        entry: [init.complete]
+        exit: [requirements-clear, scope-bounded, constraints-documented]
+
+    # Propose approach with risk and rollback awareness.
+    - id: propose
+      skill: forge-propose
+      gates:
+        entry: [validate.complete]
+        exit: [approach-decided, risks-identified, rollback-plan-defined]
+
+    # Design with explicit test and compliance traceability.
+    - id: design
+      skill: forge-design
+      gates:
+        entry: [propose.complete]
+        exit: [design-documented, tests-specified, compliance-impact-assessed]
+
+    # Code phase requires broader quality controls.
+    - id: code
+      skill: forge-code
+      gates:
+        entry: [design.complete]
+        exit: [tests-pass, lint-clean, code-matches-design, static-analysis-pass]
+
+    # Verify functional, regression, and non-functional outcomes.
+    - id: verify
+      skill: forge-verify
+      gates:
+        entry: [code.complete]
+        exit: [all-tests-pass, no-regressions, acceptance-met, evidence-reviewed]
+
+    # Submit only when governance artifacts are complete.
+    - id: submit
+      skill: forge-submit
+      gates:
+        entry: [verify.complete]
+        exit: [changes-committed, pr-created, workitem-updated, approvals-recorded]
+
+integrations:
+  # Enterprise teams often use a generic MCP-backed tracker.
+  workitem:
+    provider: custom-mcp
+  # Source control remains Git.
+  code:
+    provider: git
+
+settings:
+  # Resume workflows to preserve long-running validation effort.
+  resumeOnFailure: true
+  # Higher retries for transient enterprise CI/CD dependencies.
+  maxPhaseRetries: 5
+  # Separate evidence path for audit-friendly retention.
+  evidenceDir: ".forge/evidence/enterprise"

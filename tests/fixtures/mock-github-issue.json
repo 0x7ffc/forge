@@ -1,0 +1,17 @@
+{
+  "id": 1234567,
+  "number": 42,
+  "title": "Add user authentication to API endpoints",
+  "body": "We need to add JWT-based authentication to all API endpoints.\n\n## Requirements\n- Token-based auth using JWT\n- Middleware for protected routes\n- Role-based access control\n\n## Acceptance Criteria\n- All endpoints return 401 without valid token\n- Admin endpoints return 403 for non-admin users",
+  "html_url": "https://github.com/example/repo/issues/42",
+  "state": "open",
+  "labels": [
+    { "name": "enhancement" },
+    { "name": "security" }
+  ],
+  "assignee": {
+    "login": "developer"
+  },
+  "created_at": "2025-01-15T10:00:00Z",
+  "updated_at": "2025-01-15T10:00:00Z"
+}

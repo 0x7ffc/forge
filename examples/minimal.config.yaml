@@ -1,0 +1,43 @@
+# Minimal workflow for quick fixes and simple scoped tasks.
+version: "1.0"
+
+workflow:
+  # Lean profile that keeps only essential execution phases.
+  name: "forge-minimal"
+  phases:
+    # Bootstrap context and load the work item.
+    - id: init
+      skill: forge-init
+      gates:
+        entry: []
+        exit: [workitem-loaded]
+
+    # Implement and ensure tests pass before submission.
+    - id: code
+      skill: forge-code
+      gates:
+        entry: [init.complete]
+        exit: [tests-pass]
+
+    # Finalize with committed changes.
+    - id: submit
+      skill: forge-submit
+      gates:
+        entry: [code.complete]
+        exit: [changes-committed]
+
+integrations:
+  # Keep issue tracking simple with GitHub Issues.
+  workitem:
+    provider: github-issues
+  # Use Git as the source control provider.
+  code:
+    provider: git
+
+settings:
+  # Resume after interruption to avoid rerunning finished phases.
+  resumeOnFailure: true
+  # Low retry count for fast feedback loops.
+  maxPhaseRetries: 1
+  # Store minimal run evidence in the default location.
+  evidenceDir: ".forge/artifacts"

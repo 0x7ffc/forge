@@ -1,0 +1,71 @@
+# Open-source GitHub workflow example for community contributions.
+version: "1.0"
+
+workflow:
+  # Name used to identify this workflow profile.
+  name: "forge-github-oss"
+  phases:
+    # Initialize context and repository understanding.
+    - id: init
+      skill: forge-init
+      gates:
+        entry: []
+        exit: [workitem-loaded, codebase-mapped, readiness-assessed]
+
+    # Validate requirements and scope before proposing solutions.
+    - id: validate
+      skill: forge-validate
+      gates:
+        entry: [init.complete]
+        exit: [requirements-clear, scope-bounded]
+
+    # Propose implementation approach and identify risks.
+    - id: propose
+      skill: forge-propose
+      gates:
+        entry: [validate.complete]
+        exit: [approach-decided, risks-identified]
+
+    # Produce a concrete implementation and testing design.
+    - id: design
+      skill: forge-design
+      gates:
+        entry: [propose.complete]
+        exit: [design-documented, tests-specified]
+
+    # Implement code and satisfy quality checks.
+    - id: code
+      skill: forge-code
+      gates:
+        entry: [design.complete]
+        exit: [tests-pass, lint-clean, code-matches-design]
+
+    # Verify no regressions and acceptance criteria coverage.
+    - id: verify
+      skill: forge-verify
+      gates:
+        entry: [code.complete]
+        exit: [all-tests-pass, no-regressions, acceptance-met]
+
+    # Submit with commit/PR and tracker updates.
+    - id: submit
+      skill: forge-submit
+      gates:
+        entry: [verify.complete]
+        exit: [changes-committed, pr-created, workitem-updated]
+
+integrations:
+  # Track work via GitHub Issues.
+  workitem:
+    provider: github-issues
+  # Manage source control via Git.
+  code:
+    provider: git
+
+settings:
+  # Continue from last failed phase automatically.
+  resumeOnFailure: true
+  # Default retry behavior for transient failures.
+  maxPhaseRetries: 3
+  # Evidence and artifacts location.
+  evidenceDir: ".forge/artifacts"
